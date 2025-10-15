@@ -1,0 +1,56 @@
+He creado un dashboard completo con las siguientes funcionalidades:
+🔷 Sección 1: Álgebra Matricial
+
+Suma de matrices
+Resta de matrices
+Multiplicación de matrices
+Transpuesta
+Matriz inversa
+Determinante
+
+🔷 Sección 2: Carga de CSV con Limpieza Automática
+La limpieza de datos incluye:
+
+Eliminación de espacios en blanco
+Conversión automática a números cuando es posible
+Manejo de valores nulos/vacíos
+Filtrado de filas completamente vacías
+Normalización de nombres de columnas
+
+🔷 Sección 3: Análisis de Machine Learning
+Incluye botones para:
+
+Regresión Lineal: Calcula ecuación, R², pendiente e intercepto
+Regresión Ridge: Con regularización L2
+Matriz de Covarianza: Calcula covarianzas entre todas las variables
+Detección de Multicolinealidad: Calcula correlaciones y alerta cuando son > 0.7
+Regresión Logística: Preparado para expansión
+Árbol CART: Preparado para expansión
+
+Características adicionales:
+✅ Limpieza automática de datos al cargar CSV
+✅ Validación de datos antes de cada análisis
+✅ Interfaz intuitiva con iconos
+✅ Resultados presentados de forma clara
+✅ Alertas visuales para problemas detectados
+✅ Uso de MathJS para cálculos matriciales precisos
+✅ Papaparse para procesamiento robusto de CSV
+
+realiza y pasame 
+La aplicación funciona sin
+errores, cumple todos los
+requerimientos y aplica
+correctamente el algoritmo
+supervisado elegido.
+Interfaz clara, intuitiva y
+atractiva (CLI o API), con
+atención a la experiencia de
+usuario.
+Presenta un enfoque original e
+innovador, aportando
+soluciones de valor más allá de
+lo esperado.
+Utiliza clases, objetos y
+estructuras complejas de POO
+correctamente, con código
+modular, claro y mantenible.

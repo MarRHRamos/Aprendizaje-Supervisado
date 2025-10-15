@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Aprendizaje Supervisado</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header con subtítulo -->
+        <div class="text-center mb-5">
+            <h1 class="display-3 fw-bold mb-3">
+                <i class="bi bi-cpu-fill me-3"></i>
+                Dashboard de Aprendizaje Supervisado
+            </h1>
+            <p class="lead text-white-50" style="color: rgba(255,255,255,0.8); font-size: 1.1rem;">
+                Análisis Matricial y Algoritmos de Machine Learning
+            </p>
+        </div>
+
+        <div class="row">
+            <!-- Sección de Álgebra Matricial -->
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="bi bi-grid-3x3-gap-fill"></i> Álgebra Matricial
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-4">
+                            <label for="matrixA" class="form-label">
+                                <i class="bi bi-1-square me-2"></i>Matriz A
+                            </label>
+                            <small class="text-muted d-block mb-2">Formato JSON: [[1,2],[3,4]]</small>
+                            <textarea class="form-control" id="matrixA" rows="3" placeholder='[[1, 2], [3, 4]]'>[[1, 2], [3, 4]]</textarea>
+                        </div>
+                        <div class="mb-4">
+                            <label for="matrixB" class="form-label">
+                                <i class="bi bi-2-square me-2"></i>Matriz B
+                            </label>
+                            <small class="text-muted d-block mb-2">Formato JSON: [[5,6],[7,8]]</small>
+                            <textarea class="form-control" id="matrixB" rows="3" placeholder='[[5, 6], [7, 8]]'>[[5, 6], [7, 8]]</textarea>
+                        </div>
+                        
+                        <h6 class="text-muted mb-3 mt-4">
+                            <i class="bi bi-calculator-fill me-2"></i>Operaciones Básicas
+                        </h6>
+                        <div class="d-grid gap-2 mb-3">
+                            <div class="row g-2">
+                                <div class="col-4">
+                                    <button class="btn btn-primary w-100" id="addMatrices">
+                                        <i class="bi bi-plus-circle"></i> Sumar
+                                    </button>
+                                </div>
+                                <div class="col-4">
+                                    <button class="btn btn-primary w-100" id="subtractMatrices">
+                                        <i class="bi bi-dash-circle"></i> Restar
+                                    </button>
+                                </div>
+                                <div class="col-4">
+                                    <button class="btn btn-primary w-100" id="multiplyMatrices">
+                                        <i class="bi bi-x-circle"></i> Multiplicar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <h6 class="text-muted mb-3">
+                            <i class="bi bi-gear-fill me-2"></i>Operaciones Avanzadas
+                        </h6>
+                        <div class="d-grid gap-2">
+                            <div class="row g-2">
+                                <div class="col-4">
+                                    <button class="btn btn-secondary w-100" id="transposeMatrixA">
+                                        <i class="bi bi-arrow-repeat"></i> Transpuesta
+                                    </button>
+                                </div>
+                                <div class="col-4">
+                                    <button class="btn btn-secondary w-100" id="inverseMatrixA">
+                                        <i class="bi bi-arrow-left-right"></i> Inversa
+                                    </button>
+                                </div>
+                                <div class="col-4">
+                                    <button class="btn btn-secondary w-100" id="determinantMatrixA">
+                                        <i class="bi bi-border-all"></i> Determinante
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección de Carga de CSV y Machine Learning -->
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="bi bi-file-earmark-spreadsheet-fill"></i> Machine Learning
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-4">
+                            <label for="csvFileInput" class="form-label">
+                                <i class="bi bi-upload me-2"></i>Cargar Datos CSV
+                            </label>
+                            <div class="input-group">
+                                <input class="form-control" type="file" id="csvFileInput" accept=".csv">
+                                <button class="btn btn-outline-secondary" type="button" id="viewCleanedCsv" style="border-color: #e2e8f0; color: #4a5568;">
+                                    <i class="bi bi-eye"></i> Ver
+                                </button>
+                            </div>
+                        </div>
+
+                        <h6 class="text-muted mb-3 mt-4">
+                            <i class="bi bi-graph-up-arrow me-2"></i>Modelos de Regresión
+                        </h6>
+                        <div class="d-grid gap-2 mb-3">
+                            <button class="btn btn-success" id="linearRegression">
+                                <i class="bi bi-graph-up"></i> Regresión Lineal
+                            </button>
+                            <button class="btn btn-success" id="ridgeRegression">
+                                <i class="bi bi-graph-up-arrow"></i> Regresión Ridge
+                            </button>
+                        </div>
+
+                        <h6 class="text-muted mb-3">
+                            <i class="bi bi-bar-chart-line me-2"></i>Análisis Estadístico
+                        </h6>
+                        <div class="d-grid gap-2 mb-3">
+                            <button class="btn btn-info" id="covarianceMatrix">
+                                <i class="bi bi-calculator"></i> Matriz de Covarianza
+                            </button>
+                            <button class="btn btn-warning" id="multicollinearity">
+                                <i class="bi bi-exclamation-triangle"></i> Multicolinealidad
+                            </button>
+                        </div>
+
+                        <h6 class="text-muted mb-3">
+                            <i class="bi bi-robot me-2"></i>Modelos Avanzados
+                        </h6>
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-dark" id="logisticRegression">
+                                <i class="bi bi-shield-lock"></i> Regresión Logística
+                            </button>
+                            <button class="btn btn-dark" id="cartTree">
+                                <i class="bi bi-diagram-3"></i> Árbol CART
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de Resultados -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="bi bi-bar-chart-line-fill"></i> Resultados del Análisis
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <pre id="results" class="mb-0">Esperando operación...</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="text-center mt-5 pb-4">
+            <p class="text-white-50" style="color: rgba(255,255,255,0.6); font-size: 0.9rem;">
+                <i class="bi bi-mortarboard-fill me-2"></i>
+                Dashboard de Aprendizaje Supervisado - Análisis de Datos e IA
+            </p>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
