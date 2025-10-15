@@ -1,5 +1,5 @@
 # Dashboard Interactivo de Aprendizaje Supervisado
----- URL: 
+---- URL: https://github.com/MarRHRamos/Aprendizaje-Supervisado
 ## Descripción del Proyecto
 Este proyecto es un trabajo parcial de la unidad de aprendizaje "Aprendizaje Supervisado". Su objetivo principal es desarrollar un dashboard interactivo que integre y documente todos los algoritmos de modelos abordados durante la unidad. Busca consolidar el aprendizaje práctico mediante la implementación, visualización y análisis de los algoritmos estudiados.
 
